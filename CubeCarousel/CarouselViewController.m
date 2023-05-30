@@ -14,6 +14,7 @@
 @property (strong, nonatomic) UICollectionView *collectionView;
 @property (strong, nonatomic) NSArray *imageURLs;
 @property (assign, nonatomic) CGFloat startOffset;
+@property (assign, nonatomic) NSUInteger anchorIndex;
 
 @end
 
@@ -67,38 +68,69 @@ static NSString * const kSlideCellIdentifier = @"slideCellId";
 }
 
 - (void)scrollViewWillBeginDragging:(UIScrollView *)scrollView {
-    CGFloat contentOffsetY = self.collectionView.contentOffset.y;
-    self.startOffset = contentOffsetY;
-    NSLog(@"contentOffsetY: %f", contentOffsetY);
+    CGFloat contentOffsetX = self.collectionView.contentOffset.x;
+    self.startOffset = contentOffsetX;
+    self.anchorIndex = [self getIndexOfScrolledItem];
     
+    SlideCollectionViewCell *nextCell = [self getCellByIndex:self.anchorIndex + 1];
+    if (nextCell != nil) {
+        [nextCell.contentView.layer setAnchorPoint:CGPointMake(0, 0.5)];
+        [nextCell.contentView.layer setTransform:[self getTransformForAngle:M_PI_4]];
+    }
+    SlideCollectionViewCell *prevCell = [self getCellByIndex:self.anchorIndex - 1];
+    if (prevCell != nil) {
+        [prevCell.contentView.layer setAnchorPoint:CGPointMake(1, 0.5)];
+        [nextCell.contentView.layer setTransform:[self getTransformForAngle:-M_PI_4]];
+    }
+    
+    NSLog(@"contentOffsetY: %f", contentOffsetX);
 }
 
 - (void)scrollViewDidScroll:(UIScrollView *)scrollView {
     CGFloat contentOffsetY = self.collectionView.contentOffset.x;
     CGFloat diff = contentOffsetY - self.startOffset;
+    if (diff > 0) {
+        
+    }
     NSLog(@"Diff: %f", diff);
     CGFloat angle = [self calculateAngleForOffset:diff maxOffset:self.view.safeAreaLayoutGuide.layoutFrame.size.width];
     CGFloat angleInDegrees = angle * (180.0 / M_PI);
     NSLog(@"Angle: %f degrees", angleInDegrees);
-    [self applyTransform:angle];
+    [self applyTransform:angle movingLeft:diff > 0];
 }
 
-- (void)applyTransform:(CGFloat)angle {
-    NSUInteger index = [self getIndexOfScrolledItem];
-    NSLog(@"Index: %lu", index);
-    SlideCollectionViewCell *cell = [self getCellByIndex:index];
+- (void)applyTransform:(CGFloat)angle movingLeft:(BOOL)movingLeft{
     
+    NSLog(@"Index: %lu", self.anchorIndex);
+    SlideCollectionViewCell *cell = [self getCellByIndex:self.anchorIndex];
+
+    CATransform3D rotationTransform;
+    if (movingLeft) {
+        [cell.contentView.layer setAnchorPoint:CGPointMake(1, 0.5)];
+        rotationTransform = [self getTransformForAngle:-angle];
+        SlideCollectionViewCell *nextCell = [self getCellByIndex:self.anchorIndex + 1];
+        if (nextCell != nil) {
+            [nextCell.contentView.layer setAnchorPoint:CGPointMake(0, 0.5)];
+            [nextCell.contentView.layer setTransform:[self getTransformForAngle:M_PI_4 - angle]];
+        }
+    } else {
+        [cell.contentView.layer setAnchorPoint:CGPointMake(0, 0.5)];
+        rotationTransform = [self getTransformForAngle:angle];
+        SlideCollectionViewCell *prevCell = [self getCellByIndex:self.anchorIndex - 1];
+        if (prevCell != nil) {
+            [prevCell.contentView.layer setAnchorPoint:CGPointMake(1, 0.5)];
+            [prevCell.contentView.layer setTransform:[self getTransformForAngle:M_PI_4 - angle]];
+        }
+    }
+    
+    [cell.contentView.layer setTransform:rotationTransform];
+}
+
+- (CATransform3D)getTransformForAngle:(CGFloat)angle {
     CATransform3D perspectiveTransform = CATransform3DIdentity;
     perspectiveTransform.m34 = -1.0 / 500.0; // Perspective effect
-
     CATransform3D rotationTransform = CATransform3DRotate(perspectiveTransform, angle, 0.0, 1.0, 0.0);
-    NSLog(@"Rotation Transform Matrix: [%f, %f, %f, %f]\n[%f, %f, %f, %f]\n[%f, %f, %f, %f]\n[%f, %f, %f, %f]",
-          rotationTransform.m11, rotationTransform.m12, rotationTransform.m13, rotationTransform.m14,
-          rotationTransform.m21, rotationTransform.m22, rotationTransform.m23, rotationTransform.m24,
-          rotationTransform.m31, rotationTransform.m32, rotationTransform.m33, rotationTransform.m34,
-          rotationTransform.m41, rotationTransform.m42, rotationTransform.m43, rotationTransform.m44);
-
-    [cell.contentView.layer setTransform:rotationTransform];
+    return rotationTransform;
 }
 
 - (SlideCollectionViewCell *)getCellByIndex:(NSUInteger)index {

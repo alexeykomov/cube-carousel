@@ -55,6 +55,7 @@
     [super prepareForReuse];
     [self.loadImageOperation cancel];
     [self.imageView setImage:nil];
+    [self.contentView.layer setTransform:CATransform3DIdentity];
 }
 
 @end
