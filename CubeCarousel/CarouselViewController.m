@@ -19,6 +19,7 @@
 @end
 
 static NSString * const kSlideCellIdentifier = @"slideCellId";
+static const CGFloat kEdgeAngle = M_PI_4;
 
 @implementation CarouselViewController
 
@@ -119,7 +120,7 @@ static NSString * const kSlideCellIdentifier = @"slideCellId";
         SlideCollectionViewCell *prevCell = [self getCellByIndex:self.anchorIndex - 1];
         if (prevCell != nil) {
             [prevCell.contentView.layer setAnchorPoint:CGPointMake(1, 0.5)];
-            [prevCell.contentView.layer setTransform:[self getTransformForAngle:M_PI_4 - angle]];
+            [prevCell.contentView.layer setTransform:[self getTransformForAngle:-M_PI_4 + angle]];
         }
     }
     
@@ -170,8 +171,9 @@ static NSString * const kSlideCellIdentifier = @"slideCellId";
 }
 
 - (CGFloat)calculateAngleForOffset:(CGFloat)offset maxOffset:(CGFloat)maxOffset {
+    NSLog(@"offset: %f", offset);
     // Normalize the offset between 0 and the maximum offset
-    CGFloat normalizedOffset = offset / maxOffset;
+    CGFloat normalizedOffset = fabs(offset) / maxOffset;
     
     // Calculate the angle between 0 and pi/4 (45 degrees) based on the normalized offset
     CGFloat angle = normalizedOffset * (M_PI / 4.0);
