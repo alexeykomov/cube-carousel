@@ -7,6 +7,7 @@
 
 #import "SceneDelegate.h"
 #import "AppDelegate.h"
+#import "CarouselViewController.h"
 
 @interface SceneDelegate ()
 
@@ -19,6 +20,16 @@
     // Use this method to optionally configure and attach the UIWindow `window` to the provided UIWindowScene `scene`.
     // If using a storyboard, the `window` property will automatically be initialized and attached to the scene.
     // This delegate does not imply the connecting scene or session are new (see `application:configurationForConnectingSceneSession` instead).
+    self.window = [[UIWindow alloc] initWithWindowScene:(UIWindowScene *)scene];
+    
+    // Instantiate your view controller
+    CarouselViewController *viewController = [[CarouselViewController alloc] init];
+    
+    // Set the root view controller of the window
+    self.window.rootViewController = viewController;
+    
+    // Make the window visible
+    [self.window makeKeyAndVisible];
 }
 
 

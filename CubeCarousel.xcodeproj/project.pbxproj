@@ -18,6 +18,10 @@
 		5A1AECAF2A24BD8E00D09062 /* CubeCarouselTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A1AECAE2A24BD8E00D09062 /* CubeCarouselTests.m */; };
 		5A1AECB92A24BD8E00D09062 /* CubeCarouselUITests.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A1AECB82A24BD8E00D09062 /* CubeCarouselUITests.m */; };
 		5A1AECBB2A24BD8E00D09062 /* CubeCarouselUITestsLaunchTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A1AECBA2A24BD8E00D09062 /* CubeCarouselUITestsLaunchTests.m */; };
+		5A1AECC92A24BE6900D09062 /* CarouselViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A1AECC82A24BE6900D09062 /* CarouselViewController.m */; };
+		5A1AECCC2A25E0D800D09062 /* SlideCollectionViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A1AECCB2A25E0D800D09062 /* SlideCollectionViewCell.m */; };
+		5A1AECCF2A25F38C00D09062 /* ImageUtils.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A1AECCE2A25F38C00D09062 /* ImageUtils.m */; };
+		FCE856D7C0CCAFB48D12715E /* libPods-CubeCarousel.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C605611B5B7A04954D18A7BA /* libPods-CubeCarousel.a */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -56,6 +60,15 @@
 		5A1AECB42A24BD8E00D09062 /* CubeCarouselUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CubeCarouselUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		5A1AECB82A24BD8E00D09062 /* CubeCarouselUITests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CubeCarouselUITests.m; sourceTree = "<group>"; };
 		5A1AECBA2A24BD8E00D09062 /* CubeCarouselUITestsLaunchTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CubeCarouselUITestsLaunchTests.m; sourceTree = "<group>"; };
+		5A1AECC72A24BE6900D09062 /* CarouselViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CarouselViewController.h; sourceTree = "<group>"; };
+		5A1AECC82A24BE6900D09062 /* CarouselViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CarouselViewController.m; sourceTree = "<group>"; };
+		5A1AECCA2A25E0D800D09062 /* SlideCollectionViewCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SlideCollectionViewCell.h; sourceTree = "<group>"; };
+		5A1AECCB2A25E0D800D09062 /* SlideCollectionViewCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SlideCollectionViewCell.m; sourceTree = "<group>"; };
+		5A1AECCD2A25F38C00D09062 /* ImageUtils.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ImageUtils.h; sourceTree = "<group>"; };
+		5A1AECCE2A25F38C00D09062 /* ImageUtils.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ImageUtils.m; sourceTree = "<group>"; };
+		6FC0BFC0F1B2494223C4729F /* Pods-CubeCarousel.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-CubeCarousel.debug.xcconfig"; path = "Target Support Files/Pods-CubeCarousel/Pods-CubeCarousel.debug.xcconfig"; sourceTree = "<group>"; };
+		AFB40E3C6C0EEEB1654AF11B /* Pods-CubeCarousel.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-CubeCarousel.release.xcconfig"; path = "Target Support Files/Pods-CubeCarousel/Pods-CubeCarousel.release.xcconfig"; sourceTree = "<group>"; };
+		C605611B5B7A04954D18A7BA /* libPods-CubeCarousel.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-CubeCarousel.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -63,6 +76,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				FCE856D7C0CCAFB48D12715E /* libPods-CubeCarousel.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -83,6 +97,14 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		2A4832B1BBE112F93CC6B7EF /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				C605611B5B7A04954D18A7BA /* libPods-CubeCarousel.a */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		5A1AEC832A24BD8B00D09062 = {
 			isa = PBXGroup;
 			children = (
@@ -90,6 +112,8 @@
 				5A1AECAD2A24BD8E00D09062 /* CubeCarouselTests */,
 				5A1AECB72A24BD8E00D09062 /* CubeCarouselUITests */,
 				5A1AEC8D2A24BD8B00D09062 /* Products */,
+				8F0FE147AF0AAC1DEF74FD00 /* Pods */,
+				2A4832B1BBE112F93CC6B7EF /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -112,6 +136,12 @@
 				5A1AEC932A24BD8B00D09062 /* SceneDelegate.m */,
 				5A1AEC952A24BD8B00D09062 /* ViewController.h */,
 				5A1AEC962A24BD8B00D09062 /* ViewController.m */,
+				5A1AECC72A24BE6900D09062 /* CarouselViewController.h */,
+				5A1AECC82A24BE6900D09062 /* CarouselViewController.m */,
+				5A1AECCD2A25F38C00D09062 /* ImageUtils.h */,
+				5A1AECCE2A25F38C00D09062 /* ImageUtils.m */,
+				5A1AECCA2A25E0D800D09062 /* SlideCollectionViewCell.h */,
+				5A1AECCB2A25E0D800D09062 /* SlideCollectionViewCell.m */,
 				5A1AEC982A24BD8B00D09062 /* Main.storyboard */,
 				5A1AEC9E2A24BD8D00D09062 /* Assets.xcassets */,
 				5A1AECA02A24BD8D00D09062 /* LaunchScreen.storyboard */,
@@ -139,6 +169,15 @@
 			path = CubeCarouselUITests;
 			sourceTree = "<group>";
 		};
+		8F0FE147AF0AAC1DEF74FD00 /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				6FC0BFC0F1B2494223C4729F /* Pods-CubeCarousel.debug.xcconfig */,
+				AFB40E3C6C0EEEB1654AF11B /* Pods-CubeCarousel.release.xcconfig */,
+			);
+			path = Pods;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -146,6 +185,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 5A1AECBE2A24BD8E00D09062 /* Build configuration list for PBXNativeTarget "CubeCarousel" */;
 			buildPhases = (
+				4D1E4093A137B6DCBA191CFB /* [CP] Check Pods Manifest.lock */,
 				5A1AEC882A24BD8B00D09062 /* Sources */,
 				5A1AEC892A24BD8B00D09062 /* Frameworks */,
 				5A1AEC8A2A24BD8B00D09062 /* Resources */,
@@ -264,13 +304,41 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
+/* Begin PBXShellScriptBuildPhase section */
+		4D1E4093A137B6DCBA191CFB /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-CubeCarousel-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		5A1AEC882A24BD8B00D09062 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5A1AECC92A24BE6900D09062 /* CarouselViewController.m in Sources */,
 				5A1AECA52A24BD8D00D09062 /* main.m in Sources */,
 				5A1AEC972A24BD8B00D09062 /* ViewController.m in Sources */,
+				5A1AECCF2A25F38C00D09062 /* ImageUtils.m in Sources */,
+				5A1AECCC2A25E0D800D09062 /* SlideCollectionViewCell.m in Sources */,
 				5A1AEC912A24BD8B00D09062 /* AppDelegate.m in Sources */,
 				5A1AEC9D2A24BD8B00D09062 /* CubeCarousel.xcdatamodeld in Sources */,
 				5A1AEC942A24BD8B00D09062 /* SceneDelegate.m in Sources */,
@@ -441,6 +509,7 @@
 		};
 		5A1AECBF2A24BD8E00D09062 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 6FC0BFC0F1B2494223C4729F /* Pods-CubeCarousel.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -449,11 +518,12 @@
 				DEVELOPMENT_TEAM = NWSTPFC433;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = CubeCarousel/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.travel";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -461,13 +531,17 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = ae.adnoc.CubeCarousel;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
 		5A1AECC02A24BD8E00D09062 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = AFB40E3C6C0EEEB1654AF11B /* Pods-CubeCarousel.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -476,11 +550,12 @@
 				DEVELOPMENT_TEAM = NWSTPFC433;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = CubeCarousel/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.travel";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -488,8 +563,11 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = ae.adnoc.CubeCarousel;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};
