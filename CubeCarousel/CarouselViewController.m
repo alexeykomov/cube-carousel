@@ -12,9 +12,9 @@
 @interface CarouselViewController ()
 
 @property (strong, nonatomic) UICollectionView *collectionView;
-@property (strong, nonatomic) NSArray *imageURLs;
+@property (strong, nonatomic) NSArray *videoURLs;
 @property (assign, nonatomic) CGFloat startOffset;
-@property (assign, nonatomic) NSUInteger anchorIndex;
+@property (assign, nonatomic) NSUInteger startIndex;
 
 @end
 
@@ -36,16 +36,16 @@ static const CGFloat kEdgeAngle = M_PI_4;
     NSUInteger width = ((NSUInteger) floor(self.view.safeAreaLayoutGuide.layoutFrame.size.width));
     NSUInteger height = ((NSUInteger) floor(self.view.safeAreaLayoutGuide.layoutFrame.size.height));
 
-    self.imageURLs = @[
-        [NSString stringWithFormat:@"https://fastly.picsum.photos/id/65/375/812.jpg?hmac=NYN8_3sNWrZYlUZdYfH7DitEOK4-5psPUzD2XKfcZr4", width, height],
-        [NSString stringWithFormat:@"https://fastly.picsum.photos/id/952/375/812.jpg?hmac=Xf27zGiNmPxEJGWm-JTZoKbKIH-8Z_1loIIh6blieJQ", width, height],
-        [NSString stringWithFormat:@"https://fastly.picsum.photos/id/319/375/812.jpg?hmac=ZhHeitCg8-rOie0FkyDz0p8TcEQDPNWeQKRFhzd5_2E", width, height],
-        [NSString stringWithFormat:@"https://fastly.picsum.photos/id/65/375/812.jpg?hmac=NYN8_3sNWrZYlUZdYfH7DitEOK4-5psPUzD2XKfcZr4", width, height],
-        [NSString stringWithFormat:@"https://fastly.picsum.photos/id/952/375/812.jpg?hmac=Xf27zGiNmPxEJGWm-JTZoKbKIH-8Z_1loIIh6blieJQ", width, height],
-        [NSString stringWithFormat:@"https://fastly.picsum.photos/id/319/375/812.jpg?hmac=ZhHeitCg8-rOie0FkyDz0p8TcEQDPNWeQKRFhzd5_2E", width, height],
-        [NSString stringWithFormat:@"https://fastly.picsum.photos/id/65/375/812.jpg?hmac=NYN8_3sNWrZYlUZdYfH7DitEOK4-5psPUzD2XKfcZr4", width, height],
-        [NSString stringWithFormat:@"https://fastly.picsum.photos/id/952/375/812.jpg?hmac=Xf27zGiNmPxEJGWm-JTZoKbKIH-8Z_1loIIh6blieJQ", width, height],
-        [NSString stringWithFormat:@"https://fastly.picsum.photos/id/319/375/812.jpg?hmac=ZhHeitCg8-rOie0FkyDz0p8TcEQDPNWeQKRFhzd5_2E", width, height],
+    self.videoURLs = @[
+        [NSString stringWithFormat:@"https://mediasahqunotonehub01-uano1.streaming.media.azure.net/15bac63e-a6ef-4ea7-9a94-4a1c1ee036cc/3c88fa11-07fb-4f32-9777-0827c76e5fa3.ism/manifest(format=m3u8-aapl)", width, height],
+        [NSString stringWithFormat:@"https://mediasahqunotonehub01-uano1.streaming.media.azure.net/a9b2e0f0-ef25-451e-b544-7056dcc64e55/1c55cb77-3fa9-46ba-88d4-0a4a0ee51806_m.ism/manifest(format=m3u8-aapl)", width, height],
+        [NSString stringWithFormat:@"https://mediasahqunotonehub01-uano1.streaming.media.azure.net/c1cb6789-7047-4453-8ac7-4facaf2528a7/18ccf2fa-000d-4259-8d7b-bbe107f23967.ism/manifest(format=m3u8-aapl)", width, height],
+        [NSString stringWithFormat:@"https://mediasahqunotonehub01-uano1.streaming.media.azure.net/15bac63e-a6ef-4ea7-9a94-4a1c1ee036cc/3c88fa11-07fb-4f32-9777-0827c76e5fa3.ism/manifest(format=m3u8-aapl)", width, height],
+        [NSString stringWithFormat:@"https://mediasahqunotonehub01-uano1.streaming.media.azure.net/a9b2e0f0-ef25-451e-b544-7056dcc64e55/1c55cb77-3fa9-46ba-88d4-0a4a0ee51806_m.ism/manifest(format=m3u8-aapl)", width, height],
+        [NSString stringWithFormat:@"https://mediasahqunotonehub01-uano1.streaming.media.azure.net/c1cb6789-7047-4453-8ac7-4facaf2528a7/18ccf2fa-000d-4259-8d7b-bbe107f23967.ism/manifest(format=m3u8-aapl)", width, height],
+        [NSString stringWithFormat:@"https://mediasahqunotonehub01-uano1.streaming.media.azure.net/15bac63e-a6ef-4ea7-9a94-4a1c1ee036cc/3c88fa11-07fb-4f32-9777-0827c76e5fa3.ism/manifest(format=m3u8-aapl)", width, height],
+        [NSString stringWithFormat:@"https://mediasahqunotonehub01-uano1.streaming.media.azure.net/a9b2e0f0-ef25-451e-b544-7056dcc64e55/1c55cb77-3fa9-46ba-88d4-0a4a0ee51806_m.ism/manifest(format=m3u8-aapl)", width, height],
+        [NSString stringWithFormat:@"https://mediasahqunotonehub01-uano1.streaming.media.azure.net/c1cb6789-7047-4453-8ac7-4facaf2528a7/18ccf2fa-000d-4259-8d7b-bbe107f23967.ism/manifest(format=m3u8-aapl)", width, height],
     ];
 
     UICollectionViewFlowLayout *layout = [[UICollectionViewFlowLayout alloc] init];
@@ -71,14 +71,14 @@ static const CGFloat kEdgeAngle = M_PI_4;
 - (void)scrollViewWillBeginDragging:(UIScrollView *)scrollView {
     CGFloat contentOffsetX = self.collectionView.contentOffset.x;
     self.startOffset = contentOffsetX;
-    self.anchorIndex = [self getIndexOfScrolledItem];
+    self.startIndex = [self getIndexOfScrolledItem];
     
-    SlideCollectionViewCell *nextCell = [self getCellByIndex:self.anchorIndex + 1];
+    SlideCollectionViewCell *nextCell = [self getCellByIndex:self.startIndex + 1];
     if (nextCell != nil) {
         [nextCell.contentView.layer setAnchorPoint:CGPointMake(0, 0.5)];
         [nextCell.contentView.layer setTransform:[self getTransformForAngle:M_PI_4]];
     }
-    SlideCollectionViewCell *prevCell = [self getCellByIndex:self.anchorIndex - 1];
+    SlideCollectionViewCell *prevCell = [self getCellByIndex:self.startIndex - 1];
     if (prevCell != nil) {
         [prevCell.contentView.layer setAnchorPoint:CGPointMake(1, 0.5)];
         [nextCell.contentView.layer setTransform:[self getTransformForAngle:-M_PI_4]];
@@ -102,14 +102,14 @@ static const CGFloat kEdgeAngle = M_PI_4;
 
 - (void)applyTransform:(CGFloat)angle movingLeft:(BOOL)movingLeft{
     
-    NSLog(@"Index: %lu", self.anchorIndex);
-    SlideCollectionViewCell *cell = [self getCellByIndex:self.anchorIndex];
+    NSLog(@"Index: %lu", self.startIndex);
+    SlideCollectionViewCell *cell = [self getCellByIndex:self.startIndex];
 
     CATransform3D rotationTransform;
     if (movingLeft) {
         [cell.contentView.layer setAnchorPoint:CGPointMake(1, 0.5)];
         rotationTransform = [self getTransformForAngle:-angle];
-        SlideCollectionViewCell *nextCell = [self getCellByIndex:self.anchorIndex + 1];
+        SlideCollectionViewCell *nextCell = [self getCellByIndex:self.startIndex + 1];
         if (nextCell != nil) {
             [nextCell.contentView.layer setAnchorPoint:CGPointMake(0, 0.5)];
             [nextCell.contentView.layer setTransform:[self getTransformForAngle:M_PI_4 - angle]];
@@ -117,7 +117,7 @@ static const CGFloat kEdgeAngle = M_PI_4;
     } else {
         [cell.contentView.layer setAnchorPoint:CGPointMake(0, 0.5)];
         rotationTransform = [self getTransformForAngle:angle];
-        SlideCollectionViewCell *prevCell = [self getCellByIndex:self.anchorIndex - 1];
+        SlideCollectionViewCell *prevCell = [self getCellByIndex:self.startIndex - 1];
         if (prevCell != nil) {
             [prevCell.contentView.layer setAnchorPoint:CGPointMake(1, 0.5)];
             [prevCell.contentView.layer setTransform:[self getTransformForAngle:-M_PI_4 + angle]];
@@ -150,14 +150,14 @@ static const CGFloat kEdgeAngle = M_PI_4;
     SlideCollectionViewCell *cell =
     [self.collectionView dequeueReusableCellWithReuseIdentifier:kSlideCellIdentifier
                                                    forIndexPath:indexPath];
-    NSString *imageURL = self.imageURLs[indexPath.row];
-    [cell setUpWithImageURL:imageURL];
+    NSString *imageURL = self.videoURLs[indexPath.row];
+    [cell setUpWithVideoURL:imageURL];
     
     return cell;
 }
 
 - (NSInteger)collectionView:(nonnull UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section {
-    return [self.imageURLs count];
+    return [self.videoURLs count];
 }
 
 - (CGSize)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout sizeForItemAtIndexPath:(NSIndexPath *)indexPath {

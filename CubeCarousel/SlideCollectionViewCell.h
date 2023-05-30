@@ -6,13 +6,14 @@
 //
 
 #import <UIKit/UIKit.h>
+#import <AVKit/AVKit.h>
 
 NS_ASSUME_NONNULL_BEGIN
 
 @interface SlideCollectionViewCell : UICollectionViewCell
 
-@property (strong, nonatomic) UIImageView *imageView;
-- (void)setUpWithImageURL:(NSString *)imageURL;
+@property (nonatomic, strong, nullable) AVPlayer *player;
+- (void)setUpWithVideoURL:(NSString *)imageURL;
 
 @end
 

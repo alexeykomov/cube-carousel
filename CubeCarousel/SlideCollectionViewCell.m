@@ -11,6 +11,7 @@
 @interface SlideCollectionViewCell()
 
 @property (strong, nonatomic) SDWebImageCombinedOperation *loadImageOperation;
+@property (nonatomic, strong) AVPlayerLayer *playerLayer;
 
 @end
 
@@ -26,36 +27,33 @@
 }
 
 - (void)setUp {
-    self.imageView = [[UIImageView alloc] init];
-    [self.contentView addSubview:self.imageView];
-    self.imageView.translatesAutoresizingMaskIntoConstraints = NO;
-    self.imageView.contentMode = UIViewContentModeScaleAspectFill;
-    self.imageView.clipsToBounds = YES;
-    self.imageView.backgroundColor = [UIColor blueColor];
-    [NSLayoutConstraint activateConstraints:@[
-      [self.imageView.topAnchor constraintEqualToAnchor:self.topAnchor],
-      [self.imageView.leadingAnchor constraintEqualToAnchor:self.leadingAnchor],
-      [self.imageView.trailingAnchor constraintEqualToAnchor:self.trailingAnchor],
-      [self.imageView.bottomAnchor constraintEqualToAnchor:self.bottomAnchor],
-    ]];
+   
 }
 
-- (void)setUpWithImageURL:(NSString *)imageURL {
-    __weak typeof(self) weakSelf = self;
-    self.loadImageOperation = loadImage(imageURL, ^(UIImage *image, NSError *error) {
-        __strong typeof(self) strongSelf = weakSelf;
-        if (error || image == nil) {
-            return;
-        }
-        [strongSelf.imageView setImage:image];
-    });
+- (void)layoutSubviews {
+    [super layoutSubviews];
+    self.playerLayer.frame = self.bounds;
+}
+
+- (void)setUpWithVideoURL:(NSString *)videoURL {
+    NSURL *nsVideoURL = [NSURL URLWithString:videoURL];
+    AVPlayer *player = [AVPlayer playerWithURL:nsVideoURL];
+    AVPlayerLayer *playerLayer = [AVPlayerLayer playerLayerWithPlayer:player];
+    playerLayer.videoGravity = AVLayerVideoGravityResizeAspectFill;
+    
+    self.player = player;
+    self.playerLayer = playerLayer;
+    [self.contentView.layer addSublayer:playerLayer];
 }
 
 - (void)prepareForReuse {
     [super prepareForReuse];
     [self.loadImageOperation cancel];
-    [self.imageView setImage:nil];
     [self.contentView.layer setTransform:CATransform3DIdentity];
+    [self.player pause];
+    self.player = nil;
+    [self.playerLayer removeFromSuperlayer];
+    self.playerLayer = nil;
 }
 
 @end
