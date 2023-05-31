@@ -40,7 +40,8 @@
 - (void)setUpWithVideoURL:(NSString *)videoURL
                  imageURL:(NSString *)imageURL {
     NSURL *nsVideoURL = [NSURL URLWithString:videoURL];
-    AVPlayer *player = [AVPlayer playerWithURL:nsVideoURL];
+    AVPlayerItem *playerItem = [AVPlayerItem playerItemWithURL:nsVideoURL];
+    AVPlayer *player = [AVPlayer playerWithPlayerItem:playerItem];
     AVPlayerLayer *playerLayer = [AVPlayerLayer playerLayerWithPlayer:player];
     playerLayer.videoGravity = AVLayerVideoGravityResizeAspectFill;
     
@@ -48,7 +49,7 @@
     self.playerLayer = playerLayer;
     [self.contentView.layer addSublayer:self.playerLayer];
     self.playerLayer.frame = self.bounds;
-    [self.player addObserver:self forKeyPath:@"status" options:NSKeyValueObservingOptionNew context:nil];
+    [self.player.currentItem addObserver:self forKeyPath:@"status" options:NSKeyValueObservingOptionNew context:nil];
     
     
     self.imageView = [[UIImageView alloc] init];
@@ -89,9 +90,9 @@
 
 - (void)observeValueForKeyPath:(NSString *)keyPath ofObject:(id)object change:(NSDictionary *)change
                        context:(void *)context {
-    if (object == self.player && [keyPath isEqualToString:@"status"]) {
+    if (object == self.player.currentItem && [keyPath isEqualToString:@"status"]) {
         AVPlayerStatus status = self.player.status;
-        if (status == AVPlayerStatusReadyToPlay && self.playWhenReady) {
+        if (status == AVPlayerStatusReadyToPlay) {
             [self.player play];
             [self.imageView removeFromSuperview];
         } else if (status == AVPlayerStatusFailed) {
@@ -101,7 +102,7 @@
 }
 
 - (void)play {
-    if (self.player.status == AVPlayerLooperStatusReady) {
+    if (self.player.currentItem.status == AVPlayerLooperStatusReady) {
         [self.player play];
         [self.imageView setHidden:YES];
     }
@@ -120,7 +121,7 @@
     [self.imageView setImage:nil];
     [self.imageView removeFromSuperview];
     [self.contentView.layer setTransform:CATransform3DIdentity];
-    [self.player removeObserver:self forKeyPath:@"status" context:nil];
+    [self.player.currentItem removeObserver:self forKeyPath:@"status" context:nil];
     [self.player pause];
     self.player = nil;
     [self.playerLayer removeFromSuperlayer];
@@ -128,7 +129,7 @@
 }
 
 - (void)dealloc {
-    [self.player removeObserver:self forKeyPath:@"status" context:nil];
+    [self.player.currentItem removeObserver:self forKeyPath:@"status" context:nil];
 }
 
 @end
