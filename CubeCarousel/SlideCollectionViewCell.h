@@ -13,7 +13,9 @@ NS_ASSUME_NONNULL_BEGIN
 @interface SlideCollectionViewCell : UICollectionViewCell
 
 @property (nonatomic, strong, nullable) AVPlayer *player;
-- (void)setUpWithVideoURL:(NSString *)imageURL;
+@property (assign, nonatomic) BOOL active;
+- (void)setUpWithVideoURL:(NSString *)videoURL
+                 imageURL:(NSString *)imageURL;
 
 @end
 
