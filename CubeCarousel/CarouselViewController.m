@@ -16,6 +16,7 @@
 @property (strong, nonatomic) NSArray *imageURLs;
 @property (assign, nonatomic) CGFloat startOffset;
 @property (assign, nonatomic) NSUInteger startIndex;
+@property (assign, nonatomic) BOOL dragging;
 
 @end
 
@@ -83,23 +84,37 @@ static const CGFloat kEdgeAngle = M_PI_4;
     [self.collectionView reloadData];
 }
 
+#pragma mark - ScrollView
 - (void)scrollViewWillBeginDragging:(UIScrollView *)scrollView {
+    self.dragging = YES;
     CGFloat contentOffsetX = self.collectionView.contentOffset.x;
     self.startOffset = contentOffsetX;
     self.startIndex = [self getIndexOfScrolledItem];
+    
+    SlideCollectionViewCell *currentCell = [self getCellByIndex:self.startIndex];
+    [currentCell pause];
     
     SlideCollectionViewCell *nextCell = [self getCellByIndex:self.startIndex + 1];
     if (nextCell != nil) {
         [nextCell.contentView.layer setAnchorPoint:CGPointMake(0, 0.5)];
         [nextCell.contentView.layer setTransform:[self getTransformForAngle:M_PI_4]];
+        [nextCell pause];
     }
     SlideCollectionViewCell *prevCell = [self getCellByIndex:self.startIndex - 1];
     if (prevCell != nil) {
         [prevCell.contentView.layer setAnchorPoint:CGPointMake(1, 0.5)];
-        [nextCell.contentView.layer setTransform:[self getTransformForAngle:-M_PI_4]];
+        [prevCell.contentView.layer setTransform:[self getTransformForAngle:-M_PI_4]];
+        [prevCell pause];
     }
-    
-    NSLog(@"contentOffsetY: %f", contentOffsetX);
+}
+
+- (void)scrollViewDidEndDecelerating:(UIScrollView *)scrollView {
+    NSLog(@"scrollViewDidEndDecelerating");
+    self.dragging = NO;
+    NSUInteger indexToPlay = [self getIndexOfScrolledItem];
+    NSLog(@"indexToPlay %lu", (unsigned long)indexToPlay);
+    SlideCollectionViewCell *cell = [self getCellByIndex:[self getIndexOfScrolledItem]];
+    [cell play];
 }
 
 - (void)scrollViewDidScroll:(UIScrollView *)scrollView {
@@ -108,10 +123,8 @@ static const CGFloat kEdgeAngle = M_PI_4;
     if (diff > 0) {
         
     }
-    NSLog(@"Diff: %f", diff);
     CGFloat angle = [self calculateAngleForOffset:diff maxOffset:self.view.safeAreaLayoutGuide.layoutFrame.size.width];
-    CGFloat angleInDegrees = angle * (180.0 / M_PI);
-    NSLog(@"Angle: %f degrees", angleInDegrees);
+    
     [self applyTransform:angle movingLeft:diff > 0];
 }
 
@@ -123,12 +136,11 @@ static const CGFloat kEdgeAngle = M_PI_4;
                                                    forIndexPath:indexPath];
     NSString *videoURL = self.videoURLs[indexPath.row];
     NSString *imageURL = self.imageURLs[indexPath.row];
-    [cell setActive:NO];
     NSUInteger currentIndex = [self getIndexOfScrolledItem];
-    if (currentIndex == indexPath.row) {
-        [cell setActive:YES];
-    }
     [cell setUpWithVideoURL:videoURL imageURL:imageURL];
+    if (currentIndex == indexPath.row && !self.dragging) {
+        [cell play];
+    }
     
     return cell;
 }

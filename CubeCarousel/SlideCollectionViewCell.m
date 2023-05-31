@@ -13,6 +13,7 @@
 @property (strong, nonatomic) SDWebImageCombinedOperation *loadImageOperation;
 @property (nonatomic, strong) AVPlayerLayer *playerLayer;
 @property (nonatomic, strong) UIImageView *imageView;
+@property (assign, nonatomic) BOOL playWhenReady;
 
 @end
 
@@ -28,6 +29,28 @@
 }
 
 - (void)setUp {
+    
+}
+
+- (void)layoutSubviews {
+    [super layoutSubviews];
+    // self.playerLayer.frame = self.bounds;
+}
+
+- (void)setUpWithVideoURL:(NSString *)videoURL
+                 imageURL:(NSString *)imageURL {
+    NSURL *nsVideoURL = [NSURL URLWithString:videoURL];
+    AVPlayer *player = [AVPlayer playerWithURL:nsVideoURL];
+    AVPlayerLayer *playerLayer = [AVPlayerLayer playerLayerWithPlayer:player];
+    playerLayer.videoGravity = AVLayerVideoGravityResizeAspectFill;
+    
+    self.player = player;
+    self.playerLayer = playerLayer;
+    [self.contentView.layer addSublayer:self.playerLayer];
+    self.playerLayer.frame = self.bounds;
+    [self.player addObserver:self forKeyPath:@"status" options:NSKeyValueObservingOptionNew context:nil];
+    
+    
     self.imageView = [[UIImageView alloc] init];
     [self.contentView addSubview:self.imageView];
     self.imageView.translatesAutoresizingMaskIntoConstraints = NO;
@@ -40,24 +63,7 @@
         [self.imageView.trailingAnchor constraintEqualToAnchor:self.trailingAnchor],
         [self.imageView.bottomAnchor constraintEqualToAnchor:self.bottomAnchor],
     ]];
-}
-
-- (void)layoutSubviews {
-    [super layoutSubviews];
-    self.playerLayer.frame = self.bounds;
-}
-
-- (void)setUpWithVideoURL:(NSString *)videoURL
-                 imageURL:(NSString *)imageURL {
-    NSURL *nsVideoURL = [NSURL URLWithString:videoURL];
-    AVPlayer *player = [AVPlayer playerWithURL:nsVideoURL];
-    AVPlayerLayer *playerLayer = [AVPlayerLayer playerLayerWithPlayer:player];
-    playerLayer.videoGravity = AVLayerVideoGravityResizeAspectFill;
     
-    self.player = player;
-    self.playerLayer = playerLayer;
-    [self.contentView.layer insertSublayer:playerLayer below:self.imageView.layer];
-    [self.player addObserver:self forKeyPath:@"status" options:NSKeyValueObservingOptionNew context:nil];
     [self setUpWithImageURL:imageURL];
 }
 
@@ -85,23 +91,34 @@
                        context:(void *)context {
     if (object == self.player && [keyPath isEqualToString:@"status"]) {
         AVPlayerStatus status = self.player.status;
-        if (status == AVPlayerStatusReadyToPlay) {
-            
+        if (status == AVPlayerStatusReadyToPlay && self.playWhenReady) {
             [self.player play];
-            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.7 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-                [self.imageView removeFromSuperview];
-            });
-            
+            [self.imageView removeFromSuperview];
         } else if (status == AVPlayerStatusFailed) {
             NSLog(@"AVPlayer failed to load the video");
         }
     }
 }
 
+- (void)play {
+    if (self.player.status == AVPlayerLooperStatusReady) {
+        [self.player play];
+        [self.imageView setHidden:YES];
+    }
+    self.playWhenReady = YES;
+}
+
+- (void)pause {
+    self.playWhenReady = NO;
+    [self.player pause];
+}
+
 - (void)prepareForReuse {
     [super prepareForReuse];
+    self.playWhenReady = NO;
     [self.loadImageOperation cancel];
     [self.imageView setImage:nil];
+    [self.imageView removeFromSuperview];
     [self.contentView.layer setTransform:CATransform3DIdentity];
     [self.player removeObserver:self forKeyPath:@"status" context:nil];
     [self.player pause];

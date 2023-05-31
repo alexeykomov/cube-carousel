@@ -16,6 +16,8 @@ NS_ASSUME_NONNULL_BEGIN
 @property (assign, nonatomic) BOOL active;
 - (void)setUpWithVideoURL:(NSString *)videoURL
                  imageURL:(NSString *)imageURL;
+- (void)play;
+- (void)pause;
 
 @end
 
