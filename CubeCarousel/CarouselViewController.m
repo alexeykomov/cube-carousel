@@ -15,6 +15,7 @@
 @property (strong, nonatomic) NSArray *videoURLs;
 @property (strong, nonatomic) NSArray *imageURLs;
 @property (assign, nonatomic) CGFloat startOffset;
+@property (assign, nonatomic) CGFloat lastDiff;
 @property (assign, nonatomic) NSUInteger startIndex;
 @property (assign, nonatomic) BOOL dragging;
 
@@ -86,12 +87,15 @@ static const CGFloat kEdgeAngle = M_PI_4;
 
 #pragma mark - ScrollView
 - (void)scrollViewWillBeginDragging:(UIScrollView *)scrollView {
-    
+    CGFloat contentOffsetX = self.collectionView.contentOffset.x;
+    NSLog(@"self.dragging = %@", self.dragging ? @"YES" : @"NO");
+    self.startOffset = self.dragging ? self.startOffset : contentOffsetX;
     self.dragging = YES;
     
-    CGFloat contentOffsetX = self.collectionView.contentOffset.x;
-    self.startOffset = contentOffsetX;
+    NSLog(@"scrollViewWillBeginDragging contentOffsetX: %f", contentOffsetX);
+    
     self.startIndex = [self getIndexOfScrolledItem];
+    NSLog(@"self.startIndex: %lu", self.startIndex);
     
     SlideCollectionViewCell *currentCell = [self getCellByIndex:self.startIndex];
     [currentCell pause];
@@ -110,24 +114,33 @@ static const CGFloat kEdgeAngle = M_PI_4;
     }
 }
 
-- (void)scrollViewDidEndDecelerating:(UIScrollView *)scrollView {
-    NSLog(@"scrollViewDidEndDecelerating");
-    self.dragging = NO;
-    NSUInteger indexToPlay = [self getIndexOfScrolledItem];
-    NSLog(@"indexToPlay %lu", (unsigned long)indexToPlay);
-    SlideCollectionViewCell *cell = [self getCellByIndex:[self getIndexOfScrolledItem]];
-    [cell play];
-}
-
 - (void)scrollViewDidScroll:(UIScrollView *)scrollView {
     CGFloat contentOffsetY = self.collectionView.contentOffset.x;
     CGFloat diff = contentOffsetY - self.startOffset;
+    NSLog(@"diff: %f", diff);
     if (diff > 0) {
         
     }
     CGFloat angle = [self calculateAngleForOffset:diff maxOffset:self.view.safeAreaLayoutGuide.layoutFrame.size.width];
     
     [self applyTransform:angle movingLeft:diff > 0];
+}
+
+- (void)scrollViewWillEndDragging:(UIScrollView *)scrollView withVelocity:(CGPoint)velocity targetContentOffset:(inout CGPoint *)targetContentOffset {
+    CGFloat contentOffsetY = self.collectionView.contentOffset.x;
+    CGFloat diff = contentOffsetY - self.startOffset;
+    self.lastDiff = diff;
+}
+
+- (void)scrollViewDidEndDecelerating:(UIScrollView *)scrollView {
+    NSLog(@"scrollViewDidEndDecelerating dragging %d", scrollView.isTracking);
+    
+    self.dragging = scrollView.isTracking;
+    self.lastDiff = 0;
+    NSUInteger indexToPlay = [self getIndexOfScrolledItem];
+    NSLog(@"indexToPlay %lu", (unsigned long)indexToPlay);
+    SlideCollectionViewCell *cell = [self getCellByIndex:[self getIndexOfScrolledItem]];
+    [cell play];
 }
 
 #pragma mark - Collection view
