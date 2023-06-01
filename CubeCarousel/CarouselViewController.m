@@ -86,7 +86,9 @@ static const CGFloat kEdgeAngle = M_PI_4;
 
 #pragma mark - ScrollView
 - (void)scrollViewWillBeginDragging:(UIScrollView *)scrollView {
+    
     self.dragging = YES;
+    
     CGFloat contentOffsetX = self.collectionView.contentOffset.x;
     self.startOffset = contentOffsetX;
     self.startIndex = [self getIndexOfScrolledItem];

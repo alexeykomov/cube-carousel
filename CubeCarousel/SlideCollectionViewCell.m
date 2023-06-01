@@ -92,7 +92,7 @@
                        context:(void *)context {
     if (object == self.player.currentItem && [keyPath isEqualToString:@"status"]) {
         AVPlayerStatus status = self.player.status;
-        if (status == AVPlayerStatusReadyToPlay) {
+        if (status == AVPlayerStatusReadyToPlay && self.playWhenReady) {
             [self.player play];
             [self.imageView removeFromSuperview];
         } else if (status == AVPlayerStatusFailed) {
