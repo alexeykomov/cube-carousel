@@ -115,12 +115,16 @@ static const CGFloat kEdgeAngle = M_PI_4;
 }
 
 - (void)scrollViewDidScroll:(UIScrollView *)scrollView {
+    
+    NSLog(@"currentIndex: %d", currentIndex);
+    
     CGFloat contentOffsetY = self.collectionView.contentOffset.x;
     CGFloat diff = contentOffsetY - self.startOffset;
     NSLog(@"diff: %f", diff);
     if (diff > 0) {
         
     }
+    self.dragIndex = [self getIndexOfScrolledItem];
     CGFloat angle = [self calculateAngleForOffset:diff maxOffset:self.view.safeAreaLayoutGuide.layoutFrame.size.width];
     
     [self applyTransform:angle movingLeft:diff > 0];
@@ -195,7 +199,10 @@ static const CGFloat kEdgeAngle = M_PI_4;
     SlideCollectionViewCell *cell = [self getCellByIndex:self.startIndex];
 
     CATransform3D rotationTransform;
-    if (movingLeft) {
+    
+    
+    NSUInteger index = self.startIndex;
+    while (movingLeft && index < self.dragIndex) {
         [cell.contentView.layer setAnchorPoint:CGPointMake(1, 0.5)];
         rotationTransform = [self getTransformForAngle:-angle];
         SlideCollectionViewCell *nextCell = [self getCellByIndex:self.startIndex + 1];
@@ -203,7 +210,9 @@ static const CGFloat kEdgeAngle = M_PI_4;
             [nextCell.contentView.layer setAnchorPoint:CGPointMake(0, 0.5)];
             [nextCell.contentView.layer setTransform:[self getTransformForAngle:M_PI_4 - angle]];
         }
-    } else {
+    }
+    
+    while (!movingLeft && index < self.dragIndex) {
         [cell.contentView.layer setAnchorPoint:CGPointMake(0, 0.5)];
         rotationTransform = [self getTransformForAngle:angle];
         SlideCollectionViewCell *prevCell = [self getCellByIndex:self.startIndex - 1];
