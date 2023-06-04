@@ -23,7 +23,7 @@
 @end
 
 static NSString * const kSlideCellIdentifier = @"slideCellId";
-static const CGFloat kEdgeAngle = M_PI_4;
+static const CGFloat kAngleBetweenEdges = M_PI_4;
 
 @implementation CarouselViewController
 
