@@ -15,9 +15,7 @@
 @property (strong, nonatomic) NSArray *videoURLs;
 @property (strong, nonatomic) NSArray *imageURLs;
 @property (assign, nonatomic) CGFloat startOffset;
-@property (assign, nonatomic) CGFloat lastDiff;
 @property (assign, nonatomic) NSInteger startIndex;
-@property (assign, nonatomic) NSUInteger dragIndex;
 @property (assign, nonatomic) BOOL dragging;
 
 @end
@@ -50,8 +48,6 @@ static const CGFloat kAngleBetweenEdges = M_PI_4;
         @"https://mediasahqunotonehub01-uano1.streaming.media.azure.net/c21a5ff5-929f-435e-a0b4-0757f6836c6c/830608cb-e1f8-4504-b43e-fe811c3c967d.ism/manifest(format=m3u8-aapl)",
         @"https://mediasahqunotonehub01-uano1.streaming.media.azure.net/f55a8110-05ef-49eb-a926-6d2cfb10d0bb/31ae82bd-92b4-48e1-a778-aad43b4efe14.ism/manifest(format=m3u8-aapl)",
         @"https://mediasahqunotonehub01-uano1.streaming.media.azure.net/03d5be51-3679-4a74-aa0e-2a88c0080a0f/ec34e41f-3b83-4729-ba02-91353efe7845.ism/manifest(format=m3u8-aapl)"
-        
-        
     ];
     
     self.imageURLs = @[
@@ -98,7 +94,6 @@ static const CGFloat kAngleBetweenEdges = M_PI_4;
     if (!self.dragging) {
         self.startIndex =  [self getIndexOfScrolledItem];
     }
-    self.dragIndex =  [self getIndexOfScrolledItem];
     
     NSLog(@"self.startIndex: %lu", self.startIndex);
     
@@ -115,23 +110,18 @@ static const CGFloat kAngleBetweenEdges = M_PI_4;
     if (diff > 0) {
         
     }
-    NSLog(@"self.dragIndex: %d", self.dragIndex);
     CGFloat angle = [self calculateAngleForOffset:diff maxOffset:self.view.safeAreaLayoutGuide.layoutFrame.size.width];
     
     [self applyTransform:angle movingLeft:diff > 0];
 }
 
 - (void)scrollViewWillEndDragging:(UIScrollView *)scrollView withVelocity:(CGPoint)velocity targetContentOffset:(inout CGPoint *)targetContentOffset {
-    CGFloat contentOffsetY = self.collectionView.contentOffset.x;
-    CGFloat diff = contentOffsetY - self.startOffset;
-    self.lastDiff = diff;
 }
 
 - (void)scrollViewDidEndDecelerating:(UIScrollView *)scrollView {
     NSLog(@"scrollViewDidEndDecelerating dragging %d", scrollView.isTracking);
     
     self.dragging = scrollView.isTracking;
-    self.lastDiff = 0;
     NSUInteger indexToPlay = [self getIndexOfScrolledItem];
     NSLog(@"indexToPlay %lu", (unsigned long)indexToPlay);
     SlideCollectionViewCell *cell = [self getCellByIndex:[self getIndexOfScrolledItem]];
@@ -186,7 +176,6 @@ static const CGFloat kAngleBetweenEdges = M_PI_4;
 
 - (void)applyTransform:(CGFloat)angle movingLeft:(BOOL)movingLeft {
     NSLog(@"Angle input: %.2f", [self radiansToDegrees:angle]);
-    NSLog(@"self.dragIndex: %d", self.dragIndex);
     NSInteger index = self.startIndex;
     while (movingLeft && index < self.videoURLs.count) {
         SlideCollectionViewCell *nextCell = [self getCellByIndex:index];
