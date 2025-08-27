@@ -39,27 +39,27 @@ static const CGFloat kAngleBetweenEdges = M_PI_4;
     NSUInteger height = ((NSUInteger) floor(self.view.safeAreaLayoutGuide.layoutFrame.size.height));
 
     self.videoURLs = @[
-        @"https://mediasahqunotonehub01-uano1.streaming.media.azure.net/76096a97-c5df-4978-8c27-36807c869a93/5c672bb3-bb5e-4795-817f-0024faf972e2.ism/manifest(format=m3u8-aapl)",
-        @"https://mediasahqunotonehub01-uano1.streaming.media.azure.net/4c1212f7-5b4d-4f35-91f4-75db935a19be/0d6032b8-c283-4263-aca1-23b38416cac8.ism/manifest(format=m3u8-aapl)",
-        @"https://mediasahqunotonehub01-uano1.streaming.media.azure.net/804b690b-432a-4fde-aef4-63e3e6d27a0c/8ffd5eef-fb55-4f30-a2aa-2203ff7355f9.ism/manifest(format=m3u8-aapl)",
-        @"https://mediasahqunotonehub01-uano1.streaming.media.azure.net/501bd371-b0e1-4e67-b6d6-b99fa01c2fc1/9c048d1d-e80b-448c-8f9b-df5385899a52.ism/manifest(format=m3u8-aapl)",
-        @"https://mediasahqunotonehub01-uano1.streaming.media.azure.net/a52c9934-14fb-4748-a88d-b7f9bb74c634/49c57924-60ac-4910-bce3-dc5fddd487df_m.ism/manifest(format=m3u8-aapl)",
-        @"https://mediasahqunotonehub01-uano1.streaming.media.azure.net/9c6da0d8-d718-450c-b966-2836e1ea0415/dd7639b7-f7d3-4976-b5d5-bf04d5a66edc.ism/manifest(format=m3u8-aapl)",
-        @"https://mediasahqunotonehub01-uano1.streaming.media.azure.net/c21a5ff5-929f-435e-a0b4-0757f6836c6c/830608cb-e1f8-4504-b43e-fe811c3c967d.ism/manifest(format=m3u8-aapl)",
-        @"https://mediasahqunotonehub01-uano1.streaming.media.azure.net/f55a8110-05ef-49eb-a926-6d2cfb10d0bb/31ae82bd-92b4-48e1-a778-aad43b4efe14.ism/manifest(format=m3u8-aapl)",
-        @"https://mediasahqunotonehub01-uano1.streaming.media.azure.net/03d5be51-3679-4a74-aa0e-2a88c0080a0f/ec34e41f-3b83-4729-ba02-91353efe7845.ism/manifest(format=m3u8-aapl)"
+        @"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+        @"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+        @"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+        @"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+        @"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+        @"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+        @"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+        @"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+        @"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
     ];
     
     self.imageURLs = @[
-        @"https://cdn-ahq-shorts-stg.azureedge.net/thumbnails/5c672bb3bb5e4795817f0024faf972e2.png",
-        @"https://cdn-ahq-shorts-stg.azureedge.net/thumbnails/0d6032b8c2834263aca123b38416cac8.png",
-        @"https://cdn-ahq-shorts-stg.azureedge.net/thumbnails/8ffd5eeffb554f30a2aa2203ff7355f9.png",
-        @"https://cdn-ahq-shorts-stg.azureedge.net/thumbnails/9c048d1de80b448c8f9bdf5385899a52.png",
-        @"https://cdn-ahq-shorts-stg.azureedge.net/thumbnails/49c5792460ac4910bce3dc5fddd487df.png",
-        @"https://cdn-ahq-shorts-stg.azureedge.net/thumbnails/dd7639b7f7d34976b5d5bf04d5a66edc.png",
-        @"https://cdn-ahq-shorts-stg.azureedge.net/thumbnails/830608cbe1f84504b43efe811c3c967d.png",
-        @"https://cdn-ahq-shorts-stg.azureedge.net/thumbnails/31ae82bd92b448e1a778aad43b4efe14.png",
-        @"https://cdn-ahq-shorts-stg.azureedge.net/thumbnails/ec34e41f3b834729ba0291353efe7845.png"
+        @"https://alexeykomovme.netlify.app/img/5c672bb3bb5e4795817f0024faf972e2.jpg",
+        @"https://alexeykomovme.netlify.app/img/0d6032b8c2834263aca123b38416cac8.jpg",
+        @"https://alexeykomovme.netlify.app/img/8ffd5eeffb554f30a2aa2203ff7355f9.jpg",
+        @"https://alexeykomovme.netlify.app/img/9c048d1de80b448c8f9bdf5385899a52.jpg",
+        @"https://alexeykomovme.netlify.app/img/49c5792460ac4910bce3dc5fddd487df.jpg",
+        @"https://alexeykomovme.netlify.app/img/dd7639b7f7d34976b5d5bf04d5a66edc.jpg",
+        @"https://alexeykomovme.netlify.app/img/830608cbe1f84504b43efe811c3c967d.jpg",
+        @"https://alexeykomovme.netlify.app/img/31ae82bd92b448e1a778aad43b4efe14.jpg",
+        @"https://alexeykomovme.netlify.app/img/ec34e41f3b834729ba0291353efe7845.jpg",
     ];
 
     UICollectionViewFlowLayout *layout = [[UICollectionViewFlowLayout alloc] init];
